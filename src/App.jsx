@@ -4,6 +4,7 @@ import Nav from './components/Nav.jsx'
 import Footer from './components/Footer.jsx'
 import Loader from './brand/Loader.jsx'
 import Space from './brand/Space.jsx'
+import Seam from './brand/Seam.jsx'
 import Hero from './sections/Hero.jsx'
 import Intro from './sections/Intro.jsx'
 
@@ -53,14 +54,25 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
+        <Seam kind="dots" />
         <Intro />
+        <Seam kind="chevrons" from="light" />
         <Later minHeight="200svh"><Voice /></Later>
+        <Seam kind="voice" />
         <Later><Sra /></Later>
+        <Seam kind="pixels" />
         <Later><Nfc /></Later>
-        <Later><Ecosystem /></Later>
+        {/* Phones go straight from the cards to the principles. */}
+        <div className="max-md:hidden">
+          <Seam kind="tap" from="light" />
+          <Later><Ecosystem /></Later>
+          <Seam kind="dots" />
+        </div>
         <Later><Why /></Later>
+        <Seam kind="chevrons" from="light" />
         <Later><Contact /></Later>
       </main>
+      <Seam kind="stream" />
       <Footer />
       <Space />
     </>

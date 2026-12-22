@@ -86,12 +86,12 @@ function Pillar({ title, body, items, Diagram }) {
     <article
       ref={ref}
       data-offscreen={live ? undefined : ''}
-      className="grid gap-10 border-t border-ink/12 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20"
+      className="grid gap-8 border-t border-ink/12 py-10 md:gap-10 md:py-14 lg:grid-cols-12 lg:gap-8 lg:py-20"
     >
       <Reveal className="lg:col-span-5">
         <h3 className="display text-[clamp(2.3rem,4.4vw,4rem)]">{title}</h3>
         <p className="lede mt-5 max-w-[30rem] text-slate">{body}</p>
-        <ul className="mt-8 grid gap-x-6 sm:grid-cols-2">
+        <ul className="mt-8 grid max-md:hidden gap-x-6 sm:grid-cols-2">
           {items.map((item) => (
             <li key={item} className="border-t border-ink/10 py-3 text-[0.95rem] tracking-tight">{item}</li>
           ))}
@@ -111,14 +111,14 @@ function Pillar({ title, body, items, Diagram }) {
 export default function Intro() {
   return (
     <div id="technology">
-      <section id="intro" aria-labelledby="intro-title" className="shell pb-10 pt-28 lg:pt-44">
+      <section id="intro" aria-labelledby="intro-title" className="shell pb-6 pt-24 md:pb-10 md:pt-28 lg:pt-44">
         <SectionTag index="02">Applied intelligence</SectionTag>
         <Reveal>
           <h2 id="intro-title" className="display h-section mt-8 max-w-[14ch]">
             Beyond Artificial Intelligence. <span className="text-ash">Into Applied Intelligence.</span>
           </h2>
         </Reveal>
-        <div className="py-24 lg:ml-auto lg:w-4/5 lg:py-40">
+        <div className="py-12 md:py-24 lg:ml-auto lg:w-4/5 lg:py-40">
           <ScrollStatement />
         </div>
         {PILLARS.map((p) => (

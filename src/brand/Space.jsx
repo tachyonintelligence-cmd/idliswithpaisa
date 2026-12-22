@@ -156,7 +156,7 @@ export default function Space() {
       for (let n = 0; n * ROW < box.height - 60; n++) {
         const seed = n + area.seed, big = n % 3 === 1
         const { svg, w, h } = draw(big ? THINGS[(things + area.seed) % THINGS.length] : STARS[Math.floor(hash(seed + 0.3) * STARS.length)], cell)
-        const y = 20 + n * ROW + hash(seed) * ROW * 0.6
+        const y = (small ? 84 : 158) + n * ROW + hash(seed) * ROW * 0.6
         if (y + h > box.height - 16) continue
         for (let i = 0; i < 14; i++) {
           const x = 16 + hash(seed * 14 + i + 0.7) * (box.width - w - 32), m = big ? 22 : 14

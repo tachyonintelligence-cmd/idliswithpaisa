@@ -29,11 +29,11 @@ function KannadaFocus() {
   const [i, setI] = useState('0')
   const r = REGISTERS[Number(i)]
   return (
-    <div className="shell grid gap-12 py-24 lg:grid-cols-12 lg:py-36">
+    <div className="shell grid gap-8 py-14 md:gap-12 md:py-24 lg:grid-cols-12 lg:py-36">
       <Reveal className="lg:col-span-5">
         <p className="label text-ash">Kannada, first</p>
         <h3 className="display mt-5 text-[clamp(2.2rem,4.3vw,4rem)]">Bengaluru doesn’t talk like a textbook.</h3>
-        <p className="lede mt-6 max-w-md text-ash">
+        <p className="lede mt-6 max-w-md text-ash max-md:hidden">
           Real callers drop syllables and move between Kannada and English mid-sentence. Our design goal is an agent that
           follows that rhythm: service, slot, check and confirm stay in English, because that is how people say them.
         </p>
@@ -42,7 +42,7 @@ function KannadaFocus() {
           value={i}
           onChange={setI}
           options={REGISTERS.map((x, n) => ({ id: String(n), label: x.ask }))}
-          className="mt-8 flex flex-wrap gap-2"
+          className="mt-6 flex flex-wrap gap-2 md:mt-8"
           itemClass={(on) =>
             `rounded-full border px-4 py-2 text-sm transition-colors ${on ? 'border-white bg-white text-ink' : 'border-white/18 text-white/75 hover:border-white/60'}`
           }
@@ -51,11 +51,11 @@ function KannadaFocus() {
 
       <Reveal delay={0.1} className="lg:col-span-7 lg:pl-10">
         <motion.div key={i} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <div className="border-t border-white/14 py-8">
+          <div className="border-t border-white/14 py-8 max-md:hidden">
             <p className="label text-ash">Formal, written register</p>
             <p lang="kn" className="mt-4 text-xl leading-relaxed text-ash sm:text-2xl">{r.formal}</p>
           </div>
-          <div className="border-y border-white/50 py-10">
+          <div className="border-white/50 max-md:border-t max-md:pt-7 md:border-y md:py-10">
             <p className="label">Conversational Bengaluru register — our target</p>
             <p lang="kn" className="mt-5 text-[clamp(1.9rem,4vw,3.5rem)] font-medium leading-[1.3]">{r.spoken}</p>
             <p className="mt-4 text-ash">“{r.meaning}”</p>
@@ -77,7 +77,7 @@ const PLANS = {
 function Pipeline() {
   const [mode, setMode] = useState('streaming')
   return (
-    <div className="shell border-t border-white/10 py-24 lg:py-32">
+    <div className="shell border-t border-white/10 py-24 max-md:hidden lg:py-32">
       <div className="grid gap-10 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="label text-ash">Response architecture</p>
@@ -149,7 +149,7 @@ export default function Voice() {
 
       <Pipeline />
 
-      <div className="shell grid gap-x-8 gap-y-12 border-t border-white/10 py-20 md:grid-cols-3 lg:py-28">
+      <div className="shell grid gap-x-8 gap-y-12 border-t border-white/10 py-20 max-md:hidden md:grid-cols-3 lg:py-28">
         {CAPABILITIES.map(([title, items], c) => (
           <Reveal key={title} delay={c * 0.08}>
             <h3 className="label text-ash">{title}</h3>

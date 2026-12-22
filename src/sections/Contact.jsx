@@ -131,7 +131,7 @@ function Form() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+    <form onSubmit={submit} noValidate className="grid gap-x-6 gap-y-1 sm:grid-cols-2 md:gap-y-4">
       <Field id="f-name" label="Name" error={errors.name}>
         <input {...bind('name')} autoComplete="name" required />
       </Field>
@@ -149,7 +149,7 @@ function Form() {
       </Field>
       <div className="sm:col-span-2">
         <Field id="f-message" label="Message" error={errors.message}>
-          <textarea {...bind('message')} rows={4} maxLength={1500} required />
+          <textarea {...bind('message')} rows={3} maxLength={1500} required />
         </Field>
       </div>
       <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center">
@@ -166,7 +166,7 @@ function Form() {
 
 export default function Contact() {
   return (
-    <section id="contact" data-theme="dark" data-surface className="bg-ink py-28 text-white lg:py-40" aria-labelledby="contact-title">
+    <section id="contact" data-theme="dark" data-surface className="bg-ink pb-14 pt-24 text-white md:py-28 lg:py-40" aria-labelledby="contact-title">
       <div className="shell">
         <SectionTag index="08">Contact</SectionTag>
         <h2 id="contact-title" className="sr-only">Let's Build Something Intelligent.</h2>
@@ -174,14 +174,14 @@ export default function Contact() {
           <Lines as="p" className="display mt-8 text-[clamp(2.9rem,9vw,8.5rem)]" lines={['Let’s Build', 'Something Intelligent.']} />
         </div>
 
-        <div className="mt-16 grid gap-16 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-8 grid gap-10 md:mt-16 md:gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Reveal>
-              <p className="lede max-w-md text-ash">
+              <p className="lede max-w-md text-ash max-md:hidden">
                 Have a business challenge worth solving? Let’s explore what intelligent technology can do for you.
               </p>
             </Reveal>
-            <ul className="mt-10">
+            <ul className="md:mt-10">
               {SITE.phones.map((p) => (
                 <li key={p.tel} className="border-t border-white/16 py-5">
                   <p className="label text-ash">Phone</p>
@@ -195,13 +195,13 @@ export default function Contact() {
                   </div>
                 </li>
               ))}
-              <li className="border-t border-white/16 py-5">
+              <li className="border-t border-white/16 py-5 max-md:hidden">
                 <p className="label text-ash">Registered office</p>
                 <p className="mt-2 text-lg">{SITE.legalName}</p>
                 <p className="mt-1 text-sm text-ash">CIN: {SITE.cin}</p>
                 <p className="mt-1 text-sm text-ash">{SITE.address}</p>
               </li>
-              <li className="border-y border-white/16 py-5">
+              <li className="border-y border-white/16 py-5 max-md:hidden">
                 <p className="label text-ash">Email</p>
                 <p className="mt-2 flex items-center gap-3 text-lg">
                   <Mail size={19} aria-hidden="true" />

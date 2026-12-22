@@ -34,7 +34,7 @@ export default function Nfc() {
   const product = PRODUCTS.find((p) => p.id === id)
 
   return (
-    <section id="products" className="py-28 lg:py-40" aria-labelledby="nfc-title">
+    <section id="products" className="py-24 md:py-28 lg:py-40" aria-labelledby="nfc-title">
       <div className="shell">
         <SectionTag index="05">NFC intelligence</SectionTag>
         <h2 id="nfc-title" className="sr-only">One Tap. A World of Possibilities.</h2>
@@ -46,10 +46,10 @@ export default function Nfc() {
           receiving it.
         </Reveal>
 
-        <div className="mt-16 grid gap-6 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-10 grid gap-4 md:mt-16 md:gap-6 lg:mt-24 lg:grid-cols-12 lg:gap-10">
           <div className="lg:sticky lg:top-24 lg:order-2 lg:col-span-8 lg:self-start">
             <div className="relative overflow-hidden rounded-xl bg-[radial-gradient(120%_100%_at_50%_0%,#ffffff,#ececec_75%)]">
-              <div className="grid min-h-[17rem] place-items-center px-[9%] py-14 sm:min-h-[28rem] lg:min-h-[32rem]">
+              <div className="grid min-h-[17rem] place-items-center px-[9%] py-8 sm:min-h-[28rem] md:py-14 lg:min-h-[32rem]">
                 <Card3D key={id} variant={id} flipped={flipped} className="max-w-[31rem]" />
               </div>
               <div className="flex items-center justify-between gap-3 px-4 pb-4">
@@ -71,21 +71,21 @@ export default function Nfc() {
                 id: p.id,
                 label: (
                   <>
-                    <span className="label w-6 shrink-0 opacity-60">{i + 1}</span>
+                    <span className="label w-6 shrink-0 opacity-60 max-md:hidden">{i + 1}</span>
                     <span className="flex-1 text-left">{p.label}</span>
-                    <ArrowRight size={16} className="shrink-0 opacity-0 transition-opacity group-aria-selected:opacity-100" />
+                    <ArrowRight size={16} className="shrink-0 opacity-0 transition-opacity max-md:hidden group-aria-selected:opacity-100" />
                   </>
                 ),
               }))}
-              className="grid sm:grid-cols-2 sm:gap-x-6 lg:block"
+              className="max-md:flex max-md:flex-wrap max-md:gap-2 md:grid md:grid-cols-2 md:gap-x-6 lg:block"
               itemClass={(on) =>
-                `group flex w-full items-center gap-3 border-t border-ink/12 py-4 text-[1.1rem] tracking-tight transition-[color,padding] duration-300 lg:py-5 lg:text-[1.3rem] ${on ? 'pl-2 text-ink' : 'text-slate hover:text-ink'}`
+                `group flex items-center gap-3 tracking-tight transition-[color,padding] duration-300 max-md:min-h-11 max-md:rounded-full max-md:border max-md:px-4 max-md:text-[0.95rem] md:w-full md:border-t md:border-ink/12 md:py-4 md:text-[1.1rem] lg:py-5 lg:text-[1.3rem] ${on ? 'max-md:border-ink max-md:bg-ink max-md:text-white md:pl-2 md:text-ink' : 'text-slate max-md:border-ink/25 hover:text-ink'}`
               }
             />
           </div>
         </div>
 
-        <div className="mt-28 lg:mt-40">
+        <div className="mt-28 max-md:hidden lg:mt-40">
           <Reveal>
             <h3 className="display max-w-[16ch] text-[clamp(2rem,4vw,3.4rem)]">Three materials. Three first impressions.</h3>
           </Reveal>
@@ -100,14 +100,14 @@ export default function Nfc() {
           </div>
         </div>
 
-        <div className="mt-28 grid gap-10 border-t border-ink pt-10 lg:grid-cols-12">
+        <div className="mt-14 grid gap-5 border-t border-ink pt-8 md:mt-28 md:gap-10 md:pt-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h3 className="display text-[clamp(1.9rem,3vw,2.7rem)]">What a tap can open.</h3>
           </Reveal>
-          <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-8">
+          <ul className="grid grid-cols-2 gap-x-5 md:gap-x-8 lg:col-span-8">
             {ACCESS.map(([Icon, label], i) => (
-              <Reveal as="li" key={label} delay={(i % 2) * 0.07} className="flex items-center gap-4 border-b border-ink/12 py-5 text-lg tracking-tight">
-                <Icon size={20} strokeWidth={1.5} /> {label}
+              <Reveal as="li" key={label} delay={(i % 2) * 0.07} className="flex items-center gap-3 border-b border-ink/12 py-3 text-[0.95rem] leading-tight md:gap-4 md:py-5 md:text-lg tracking-tight">
+                <Icon size={20} strokeWidth={1.5} className="shrink-0" /> {label}
               </Reveal>
             ))}
           </ul>
