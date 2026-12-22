@@ -13,6 +13,13 @@ This is a single-page website. Sections are anchors on the home page. Product de
 - [About](https://tachyonintelligence.si/#about): Principles the company works to
 - [Contact](https://tachyonintelligence.si/#contact): Enquiry form (hands off to WhatsApp), phone numbers
 
+## Team
+- Sheshirud MM: Chief Executive Officer (CEO), Board of Directors
+- Gaurav Puttannachetty: Chief Technology Officer (CTO), Board of Directors
+- Ravikant Keshava: Chief Operating Officer (COO), Board of Directors
+- Harikeshav Moorthy: DevOps Lead
+- Tarun MK: Tech Lead
+
 ## Contact
 - Phone: +91 99010 56155
 - Company: TACHYON INTELLIGENCE PRIVATE LIMITED (CIN: U62099KA2026PTC233281)

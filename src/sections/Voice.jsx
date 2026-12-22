@@ -140,7 +140,7 @@ const CAPABILITIES = [
 
 export default function Voice() {
   return (
-    <section id="solutions" data-theme="dark" data-surface className="bg-ink text-white" aria-labelledby="saanvi-h">
+    <section id="solutions" data-theme="dark" data-surface className="lift bg-ink text-white" aria-labelledby="saanvi-h">
       <Saanvi />
 
       <div className="border-t border-white/10">

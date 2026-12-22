@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useRef, useState } from 'react'
+import { useHold, useProgress } from '../brand/Scene.jsx'
+import { reducedMotion } from '../brand/hooks.js'
 import { motion } from 'motion/react'
 import { Reveal, SectionTag, useOnScreen } from '../components/ui.jsx'
 
@@ -30,14 +32,16 @@ export default function Ecosystem() {
   const node = byId[active]
   const related = new Set([...node.links, ...NODES.filter((n) => n.links.includes(active)).map((n) => n.id)])
 
-  useEffect(() => {
-    if (!live || touched || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id = setInterval(
-      () => setActive((a) => NODES[(NODES.findIndex((n) => n.id === a) + 1) % NODES.length].id),
-      3600,
-    )
-    return () => clearInterval(id)
-  }, [live, touched])
+  const root = useRef(null), hold = useRef(null)
+  useHold(hold)
+  // Scrolling moves the signal from one component to the next.
+  useProgress(root, (p) => {
+    if (reducedMotion()) return
+    setActive(NODES[Math.min(NODES.length - 1, Math.floor(Math.max(0, p - 0.16) / 0.84 * NODES.length))].id)
+    // The scene opens from the middle of the screen.
+    const o = Math.min(1, p / 0.16), el = hold.current
+    el.style.clipPath = o >= 1 ? 'none' : `circle(${(o * o * 80).toFixed(2)}vmax at 50% ${el.offsetHeight - innerHeight / 2}px)`
+  })
 
   const pick = (id) => {
     setTouched(true)
@@ -45,21 +49,22 @@ export default function Ecosystem() {
   }
 
   return (
-    <section id="ecosystem" data-theme="dark" data-surface className="bg-ink py-28 text-white lg:py-40" aria-labelledby="eco-title">
-      <div className="shell">
+    <section ref={root} id="ecosystem" className="scene-steps over half text-white" aria-labelledby="eco-title">
+      <span className="scene-mark" style={{ top: '22svh', bottom: 0 }} data-theme="dark" data-surface />
+      <div ref={hold} className="hold bg-ink"><div className="shell flex min-h-[100svh] flex-col justify-center pb-8 pt-24">
         <SectionTag index="06">Technology ecosystem</SectionTag>
         <Reveal>
-          <h2 id="eco-title" className="display h-section mt-8 max-w-[15ch]">
+          <h2 id="eco-title" className="display h-section mt-5 !text-[min(5.4vw,9svh)]">
             One Intelligence Layer. <span className="text-ash">Multiple Possibilities.</span>
           </h2>
         </Reveal>
-        <p className="lede mt-7 max-w-xl text-ash">
+        <p className="mt-4 max-w-2xl text-ash">
           Our architecture is modular: start with one capability, then connect the next. Select a component to see what it
           exchanges with the rest.
         </p>
 
-        <div ref={ref} data-offscreen={live ? undefined : ''} className="mt-14 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
-          <div className="relative hidden aspect-[1000/640] md:block">
+        <div ref={ref} data-offscreen={live ? undefined : ''} className="mt-6 grid gap-8 lg:grid-cols-[1fr_20rem] lg:items-center">
+          <div className="relative mx-auto hidden aspect-[1000/640] w-[min(100%,82svh)] md:block">
             <svg viewBox="0 0 1000 640" className="absolute inset-0 size-full" aria-hidden="true">
               {[120, 215, 300].map((r) => <circle key={r} cx={HUB.x} cy={HUB.y} r={r} fill="none" stroke="#fff" strokeOpacity="0.07" />)}
               {edges.map(([a, b]) => {
@@ -128,8 +133,8 @@ export default function Ecosystem() {
             </motion.div>
           </div>
         </div>
-        <p className="mt-10 text-xs text-ash">Architecture view. Which components connect depends on each deployment and the systems a business already uses.</p>
-      </div>
+        <p className="mt-6 text-xs text-ash">Architecture view. Which components connect depends on each deployment and the systems a business already uses.</p>
+      </div></div>
     </section>
   )
 }

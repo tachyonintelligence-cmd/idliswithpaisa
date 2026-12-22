@@ -73,9 +73,10 @@ function Back({ variant }) {
 
 /**
  * A card with real thickness: stacked slices between two faces, tilted by the
- * pointer, with the specular highlight tracking the same input.
+ * pointer, with the specular highlight tracking the same input. `flat` draws the
+ * front alone, for scenes with many cards on screen.
  */
-export default function Card3D({ variant = 'metal', flipped = false, sway = true, interactive = true, className = '' }) {
+export default function Card3D({ variant = 'metal', flipped = false, sway = true, interactive = true, flat = false, className = '' }) {
   const ref = useRef(null)
   const [live, setLive] = useState(false)
 
@@ -106,7 +107,7 @@ export default function Card3D({ variant = 'metal', flipped = false, sway = true
   return (
     <div
       ref={ref}
-      className={`card3d m-${variant} ${className}`}
+      className={`card3d m-${variant} ${flat ? 'is-flat' : ''} ${className}`}
       data-sway={sway && live ? '' : undefined}
       onPointerMove={tilt}
       onPointerLeave={release}
@@ -116,7 +117,7 @@ export default function Card3D({ variant = 'metal', flipped = false, sway = true
     >
       <div className="c-sway">
         <div className="c-body" style={{ '--flip': flipped ? '180deg' : '0deg' }}>
-          {[-3, -2, -1, 0, 1, 2, 3].map((z) => (
+          {!flat && [-3, -2, -1, 0, 1, 2, 3].map((z) => (
             <span key={z} className="c-slice" style={{ transform: `translateZ(${z * 0.16}cqw)` }} />
           ))}
           <span className="c-face c-front">
@@ -131,13 +132,13 @@ export default function Card3D({ variant = 'metal', flipped = false, sway = true
             <Face variant={variant} />
             <span className="c-glare" />
           </span>
-          <span className="c-face c-rear">
+          {!flat && <span className="c-face c-rear">
             <Back variant={variant} />
             <span className="c-glare" />
-          </span>
+          </span>}
         </div>
       </div>
-      <span className="c-shadow" />
+      {!flat && <span className="c-shadow" />}
     </div>
   )
 }

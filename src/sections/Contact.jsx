@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ArrowUpRight, Check, Copy, Mail, MessageCircle, Phone } from 'lucide-react'
 import { SITE } from '../config/site.js'
-import { Lines, Reveal, SectionTag } from '../components/ui.jsx'
+import { Arrive } from '../brand/Scene.jsx'
+import { Reveal, SectionTag } from '../components/ui.jsx'
 
 const REQUIREMENTS = [
   'Voice AI calling', 'Business automation', 'Service Reminder Automation (SRA)', 'NFC products', 'Custom AI solution', 'Something else',
@@ -166,15 +167,14 @@ function Form() {
 
 export default function Contact() {
   return (
-    <section id="contact" data-theme="dark" data-surface className="bg-ink pb-14 pt-24 text-white md:py-28 lg:py-40" aria-labelledby="contact-title">
-      <div className="shell">
-        <SectionTag index="08">Contact</SectionTag>
-        <h2 id="contact-title" className="sr-only">Let's Build Something Intelligent.</h2>
-        <div aria-hidden="true">
-          <Lines as="p" className="display mt-8 text-[clamp(2.9rem,9vw,8.5rem)]" lines={['Let’s Build', 'Something Intelligent.']} />
-        </div>
-
-        <div className="mt-8 grid gap-10 md:mt-16 md:gap-16 lg:grid-cols-12 lg:gap-10">
+    <section className="over text-white" aria-labelledby="contact-title">
+      <h2 id="contact-title" className="sr-only">Let's Build Something Intelligent.</h2>
+      <Arrive>
+        <SectionTag index="08" className="justify-center">Contact</SectionTag>
+        <p aria-hidden="true" className="display mt-6 text-[clamp(2.9rem,9.4vw,10rem)]">Let’s Build<br />Something<br className="md:hidden" /> Intelligent.</p>
+      </Arrive>
+      <div className="bg-ink pb-14 md:pb-28" data-theme="dark" data-surface data-sky><div className="shell">
+        <div id="contact" className="grid scroll-mt-28 gap-10 md:gap-16 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Reveal>
               <p className="lede max-w-md text-ash max-md:hidden">
@@ -214,7 +214,7 @@ export default function Contact() {
             <Form />
           </div>
         </div>
-      </div>
+      </div></div>
     </section>
   )
 }

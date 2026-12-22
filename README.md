@@ -53,5 +53,5 @@ Their styles are nested in `.tx` in `src/brand/brand.css`, so they do not affect
   Changing either word needs new font files, using `scripts/build-fonts.py` in the `tachyon-website` project.
 - SAANVI transcripts: `src/brand/demos.js`. Never add recordings of real customers.
 - Pixel stars, space objects and shooting stars: `src/brand/Space.jsx`. Shown on dark sections only, white with a thin pink and blue sparkle around the outline; colours are at the top of `src/brand/space.css`.
-- Transitions between sections: `src/brand/Seam.jsx`, placed in `src/App.jsx`.
+- Full-screen scroll scenes (hero flight, portal, tunnel, orbit, camera ride, passing text, warp): `src/brand/Scene.jsx`, lengths in `src/brand/scenes.css`.
 - Phones show a shorter page: look for `max-md:hidden` in `src/sections/` and the phone block in `src/brand/brand.css`.

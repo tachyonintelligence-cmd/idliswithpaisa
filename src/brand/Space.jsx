@@ -185,8 +185,9 @@ export default function Space() {
     // Finds the dark sections and keeps each layer lined up with its section as the page loads or reflows.
     const sync = () => {
       timer = 0
-      for (const section of document.querySelectorAll('main section, footer')) {
-        if (section.parentElement.closest('section')) continue
+      for (const section of document.querySelectorAll('main section, footer, [data-sky]')) {
+        if (section.parentElement.closest('section') && !section.hasAttribute('data-sky')) continue
+        if (section.classList.contains('hero')) continue // it holds still while the reader flies through it
         let area = areas.get(section)
         if (!area) {
           if (!isDark(section)) continue
@@ -207,7 +208,7 @@ export default function Space() {
     const ro = new ResizeObserver(later)
     ro.observe(document.body)
     // Tabs and steps can swap text without changing the height.
-    const onClick = (e) => { const section = e.target.closest?.('main section'), area = areas.get(section); if (area) { area.stale = true; later() } }
+    const onClick = (e) => { const section = e.target.closest?.('[data-sky], main section'), area = areas.get(section); if (area) { area.stale = true; later() } }
 
     let flying = 0, travelled = 0, next = 500, last = scrollY, lastFlight = 0
     const shoot = () => {

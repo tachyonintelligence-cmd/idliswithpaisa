@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
+import { Follow } from '../brand/Scene.jsx'
 import { Reveal, SectionTag, useOnScreen } from '../components/ui.jsx'
 
 const STATEMENT =
@@ -12,16 +13,16 @@ function Word({ progress, range, children }) {
 
 function ScrollStatement() {
   const ref = useRef(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.5'] })
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.35', 'end 1.15'] })
   const words = STATEMENT.split(' ')
   return (
-    <p ref={ref} className="max-w-[26ch] text-[clamp(1.7rem,3.6vw,3.2rem)] font-medium leading-[1.16] tracking-[-0.032em]">
+    <div ref={ref} className="scene scene-words"><div className="scene-hold"><p className="max-w-[24ch] text-[clamp(1.9rem,5.2vw,5.4rem)] font-medium leading-[1.1] tracking-[-0.038em]">
       {words.map((w, i) => (
         <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
           {w}
         </Word>
       ))}
-    </p>
+    </p></div></div>
   )
 }
 
@@ -80,37 +81,31 @@ const PILLARS = [
   },
 ]
 
+// The camera rides with one enquiry, then pulls back to show the whole flow.
+const RIDE = [[0, 0.144, 0.214, 3.6], [0.22, 0.5, 0.214, 3.6], [0.4, 0.5, 0.5, 3.6], [0.56, 0.19, 0.84, 3.2], [0.8, 0.5, 0.5, 1], [1, 0.5, 0.5, 1]]
+
 function Pillar({ title, body, items, Diagram }) {
   const [ref, live] = useOnScreen('0px')
   return (
-    <article
-      ref={ref}
-      data-offscreen={live ? undefined : ''}
-      className="grid gap-8 border-t border-ink/12 py-10 md:gap-10 md:py-14 lg:grid-cols-12 lg:gap-8 lg:py-20"
-    >
-      <Reveal className="lg:col-span-5">
-        <h3 className="display text-[clamp(2.3rem,4.4vw,4rem)]">{title}</h3>
-        <p className="lede mt-5 max-w-[30rem] text-slate">{body}</p>
-        <ul className="mt-8 grid max-md:hidden gap-x-6 sm:grid-cols-2">
-          {items.map((item) => (
-            <li key={item} className="border-t border-ink/10 py-3 text-[0.95rem] tracking-tight">{item}</li>
-          ))}
-        </ul>
-      </Reveal>
-      <Reveal delay={0.1} className="min-w-0 self-center lg:col-span-7 lg:pl-8">
-        <div className="scroll-x">
-          <div className="diagram min-w-0">
-            <Diagram live={live} />
-          </div>
-        </div>
-      </Reveal>
+    <article ref={ref} data-offscreen={live ? undefined : ''}>
+      <Follow stops={RIDE} caption={
+        <>
+          <h3 className="display text-[clamp(2.3rem,4.4vw,4.4rem)]">{title}</h3>
+          <p className="lede mt-5 max-w-[30rem] text-slate">{body}</p>
+          <ul className="mt-6 max-md:hidden">
+            {items.map((item) => <li key={item} className="border-t border-ink/10 py-3 text-[0.95rem] tracking-tight">{item}</li>)}
+          </ul>
+        </>
+      }>
+        <Diagram live={live} />
+      </Follow>
     </article>
   )
 }
 
 export default function Intro() {
   return (
-    <div id="technology">
+    <div id="technology" className="lift">
       <section id="intro" aria-labelledby="intro-title" className="shell pb-6 pt-24 md:pb-10 md:pt-28 lg:pt-44">
         <SectionTag index="02">Applied intelligence</SectionTag>
         <Reveal>
@@ -118,9 +113,7 @@ export default function Intro() {
             Beyond Artificial Intelligence. <span className="text-ash">Into Applied Intelligence.</span>
           </h2>
         </Reveal>
-        <div className="py-12 md:py-24 lg:ml-auto lg:w-4/5 lg:py-40">
-          <ScrollStatement />
-        </div>
+        <ScrollStatement />
         {PILLARS.map((p) => (
           <Pillar key={p.title} {...p} />
         ))}

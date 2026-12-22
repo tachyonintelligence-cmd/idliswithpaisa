@@ -40,7 +40,6 @@ void main(){
     q = h*scale; q.xy += at;
     q += (r.xyz*2.0 - 1.0)*vec3(aspect*1.3, 1.3, 0.8)*g;
     a *= 1.0 - g*0.7;
-    q.x += leave*leave*(0.3 + r.x*2.2)*aspect; q.y += leave*leave*(r.y - 0.5)*1.2; a *= 1.0 - leave;
   } else if (k < 1.5) {
     vec3 lip = turn(vec3(0.0, -0.212, 0.385))*scale; lip.xy += at;
     float s = fract(r.x + t*0.05*(0.75 + 0.5*r.y)), lane = floor(r.z*19.0) - 9.0;
@@ -55,11 +54,15 @@ void main(){
     q.z = 0.25*sin(u*0.7 + lane*0.4)*open*(1.0 - order);
     float said = 0.35 + 0.65*voice(t - s*5.0);
     a = smoothstep(0.0, 0.14, s)*(0.22 + 0.78*r.w*r.w)*said*smoothstep(1.0, 0.8, s)*smoothstep(0.55, 1.0, intro);
-    size = 0.7 + 0.7*r.w; q.x += leave*aspect; a *= 1.0 - leave;
+    size = 0.7 + 0.7*r.w;
   } else {
     q = vec3((r.x*2.0 - 1.0)*aspect*1.1, fract(r.y + t*0.006*(r.z + 0.3))*2.2 - 1.1, r.z - 0.5);
-    a = 0.05 + 0.3*pow(r.w, 6.0); a *= intro*(1.0 - leave); size = 0.8;
+    a = 0.05 + 0.3*pow(r.w, 6.0); a *= intro; size = 0.8;
   }
+  // leaving: the camera flies into the face, which comes apart around it
+  float fly = leave*leave; vec2 eye = at + vec2(0.16, 0.06)*scale;
+  q.xy = (q.xy - eye)*(1.0 + fly*(5.0 + r.z*4.0)) + eye*(1.0 - leave);
+  q.xy += (r.xy - 0.5)*fly*1.6; size *= 1.0 + fly*1.6; a *= 1.0 - smoothstep(0.8, 1.0, leave);
   float z = 1.0/(1.0 - q.z*0.22);
   gl_Position = vec4(q.x*z/aspect, q.y*z, 0.0, 1.0);
   gl_PointSize = px*size*z;

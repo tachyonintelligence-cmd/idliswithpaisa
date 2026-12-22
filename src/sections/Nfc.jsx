@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { ArrowRight, Contact, FolderOpen, Info, RotateCw, Share2, Star, UserRound } from 'lucide-react'
 import Card3D from '../components/nfc/Card3D.jsx'
-import { Lines, Reveal, SectionTag, Tabs } from '../components/ui.jsx'
+import { Orbit } from '../brand/Scene.jsx'
+import { Reveal, SectionTag, Tabs } from '../components/ui.jsx'
 
 const PRODUCTS = [
   { id: 'business', label: 'NFC Business Cards', text: 'Your introduction, saved to their phone. Update the destination without reprinting the card.' },
@@ -34,19 +35,16 @@ export default function Nfc() {
   const product = PRODUCTS.find((p) => p.id === id)
 
   return (
-    <section id="products" className="py-24 md:py-28 lg:py-40" aria-labelledby="nfc-title">
-      <div className="shell">
+    <section className="over pb-20 md:pb-28 lg:pb-40" aria-labelledby="nfc-title">
+      <span id="products" className="absolute top-[62svh] motion-reduce:top-0" />
+      <h2 id="nfc-title" className="sr-only">One Tap. A World of Possibilities.</h2>
+      <Orbit items={PRODUCTS.map((p) => <Card3D key={p.id} variant={p.id} flat sway={false} interactive={false} />)}>
         <SectionTag index="05">NFC intelligence</SectionTag>
-        <h2 id="nfc-title" className="sr-only">One Tap. A World of Possibilities.</h2>
-        <div aria-hidden="true">
-          <Lines as="p" className="display h-section mt-8" lines={['One Tap.', <span className="text-ash">A World of Possibilities.</span>]} />
-        </div>
-        <Reveal className="lede mt-8 max-w-xl text-slate">
-          Tap a card against an NFC-enabled smartphone and the right page opens. No app to install for the person
-          receiving it.
-        </Reveal>
-
-        <div className="mt-10 grid gap-4 md:mt-16 md:gap-6 lg:mt-24 lg:grid-cols-12 lg:gap-10">
+        <p aria-hidden="true" className="display mt-6 text-[clamp(2.7rem,5.6vw,6.2rem)]">One Tap.<br /><span className="text-ash">A World of<br className="md:hidden" /> Possibilities.</span></p>
+        <p className="mt-6 max-w-[22rem] text-slate md:max-w-md md:text-lg">Tap a card against an NFC-enabled smartphone and the right page opens. No app to install for the person receiving it.</p>
+      </Orbit>
+      <div className="shell">
+        <div className="mt-6 grid gap-4 md:mt-10 md:gap-6 lg:grid-cols-12 lg:gap-10">
           <div className="lg:sticky lg:top-24 lg:order-2 lg:col-span-8 lg:self-start">
             <div className="relative overflow-hidden rounded-xl bg-[radial-gradient(120%_100%_at_50%_0%,#ffffff,#ececec_75%)]">
               <div className="grid min-h-[17rem] place-items-center px-[9%] py-8 sm:min-h-[28rem] md:py-14 lg:min-h-[32rem]">

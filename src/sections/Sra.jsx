@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { Tunnel, useHold, useProgress } from '../brand/Scene.jsx'
+import { reducedMotion } from '../brand/hooks.js'
 import '../brand/brand.css'
 
 // The five stages and the message wording follow the built SRA product (silicon-honda-service-updates/app/src/workflow.js).
@@ -11,16 +13,28 @@ const stages = [
 ];
 
 export default function Sra() {
-  const [at, setAt] = useState(2);
+  const [at, setAt] = useState(reducedMotion() ? 2 : 0);
+  const root = useRef(null), hold = useRef(null);
+  useHold(hold);
+  // Scrolling walks through the visit; the stage names jump straight to a stage.
+  useProgress(root, (p) => { if (!reducedMotion()) setAt(Math.min(stages.length - 1, Math.floor(p * stages.length))); }, 1, 0.4);
+  const go = (i) => {
+    if (reducedMotion()) { setAt(i); return; }
+    const r = root.current.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top + ((i + 0.5) / stages.length) * (r.height - innerHeight * 1.4), behavior: 'smooth' });
+  };
   const s = stages[at];
-  return (
-    <section className="tx" id="sra" data-theme="dark" data-surface aria-labelledby="sra-h"><div className="sra">
+  return (<>
+    <Tunnel items={[...stages.map((x) => <p><b>{x.head}</b>{x.note}</p>), <p><b>Approve</b>Extra work starts only after a yes.</p>, <p><b>Service report</b>PDF</p>, <p><b>Photo added</b>Every key step has one.</p>, <p><b>Next service</b>Reminder set.</p>]}>
+      <p className="display text-[clamp(2.7rem,6.4vw,7rem)]">The call is<br />only the start.</p>
+    </Tunnel>
+    <section ref={root} className="tx lift bg-ink scene-steps opens-next" id="sra" data-theme="dark" data-surface aria-labelledby="sra-h"><div ref={hold} className="sra hold">
       <div className="sra-head">
         <h2 id="sra-h">Service Reminder Automation <em>SRA</em></h2>
         <p>One system for the whole service visit. Your team records the work with photos. Your customer follows it on WhatsApp, from check-in to the next reminder.</p>
       </div>
       <div className="stages" role="group" aria-label="Stages of a service visit">
-        {stages.map((x, i) => <button key={x.name} aria-pressed={i === at} data-done={i <= at} onClick={() => setAt(i)}>{x.name}</button>)}
+        {stages.map((x, i) => <button key={x.name} aria-pressed={i === at} data-done={i <= at} onClick={() => go(i)}>{x.name}</button>)}
       </div>
       <div className="step" key={at} aria-live="polite">
         <div>
@@ -36,5 +50,5 @@ export default function Sra() {
       </div>
       <p className="fine">Example messages. Built first for vehicle service, with a 20-step checklist that can be adapted to your work.</p>
     </div></section>
-  );
+  </>);
 }

@@ -163,7 +163,9 @@
   .replies { display: flex; gap: 1px; margin-top: 1px; }
   .replies span { flex: 1; background: #fff; color: #050505; text-align: center; padding: 13px; font-variation-settings: 'wght' 640, 'wdth' 104; }
   .file { display: flex; justify-content: space-between; gap: 14px; margin-top: 1px; background: #d9d9d9; color: #050505; padding: 14px 24px; font-size: 15px; }
-  .step > * { animation: tx-in .6s var(--out); }
+  .step { perspective: 1100px; }
+  .step > * { animation: tx-fly .8s var(--out); }
+  .step > :last-child { animation-name: tx-fly-card; transform-origin: 50% 120%; }
   .sra .fine { margin-top: 44px; color: var(--dim-d); }
 
 
@@ -249,6 +251,8 @@ html.seen .tx .loader { display: none; }
   .tx .player { gap: 12px; }
 }
 
+@keyframes tx-fly { from { opacity: 0; transform: translateY(60px); } }
+@keyframes tx-fly-card { from { opacity: 0; transform: translate3d(12%, 130px, -260px) rotateX(-38deg) rotateZ(5deg); } }
 @media (prefers-reduced-motion: reduce) {
   .tx .loader { display: none; }
   .tx *, .tx *::before, .tx *::after { animation-delay: 0s !important; transition-delay: 0s !important; }

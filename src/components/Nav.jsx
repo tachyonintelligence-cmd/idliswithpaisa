@@ -18,10 +18,10 @@ function useNavState() {
         const el = document.getElementById(id)
         if (el && el.getBoundingClientRect().top <= window.innerHeight * 0.4) active = id
       }
-      let dark = false
-      for (const el of document.querySelectorAll('[data-theme="dark"][data-surface]')) {
+      let dark = false // the last match lies on top
+      for (const el of document.querySelectorAll('[data-surface]')) {
         const r = el.getBoundingClientRect()
-        if (r.top <= BAR / 2 && r.bottom > BAR / 2) dark = true
+        if (r.top <= BAR / 2 && r.bottom > BAR / 2) dark = el.dataset.theme === 'dark'
       }
       const scrolled = window.scrollY > 12
       setState((s) =>
