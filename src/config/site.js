@@ -1,5 +1,8 @@
 export const SITE = {
-  name: 'Tachyon Intelligence',
+  name: 'Tachyon Intelligence Private Limited',
+  legalName: 'TACHYON INTELLIGENCE PRIVATE LIMITED',
+  cin: 'U62099KA2026PTC233281',
+  address: 'No 4253 2nd A Main Road, Girinagar 4th Phase BDA, Banashankari III Stage, Bangalore South, Bangalore - 560085, Karnataka',
   tagline: 'Intelligence at the Speed of Thought.',
 
   // Add the official address here when it exists. While null, the site shows a placeholder.
@@ -11,7 +14,6 @@ export const SITE = {
 
   phones: [
     { display: '+91 99010 56155', tel: '+919901056155', wa: '919901056155' },
-    { display: '+91 98451 51666', tel: '+919845151666', wa: '919845151666' },
   ],
 
   // Add profile URLs to turn the footer placeholders into links.

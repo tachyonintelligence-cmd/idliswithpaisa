@@ -21,7 +21,7 @@ export default function Why() {
             </Reveal>
             <Reveal delay={0.1}>
               <p className="lede mt-8 max-w-md text-slate">
-                Tachyon Intelligence is an Indian AI technology company. We are building intelligent systems for
+                Tachyon Intelligence Private Limited is an Indian AI technology company. We are building intelligent systems for
                 businesses, and these are the principles we hold that work to.
               </p>
             </Reveal>

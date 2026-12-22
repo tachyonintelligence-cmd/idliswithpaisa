@@ -97,7 +97,7 @@ export default function Nav() {
         className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${surface} ${dark ? 'text-white' : 'text-ink'}`}
       >
         <div className="shell flex items-center justify-between gap-6" style={{ height: BAR }}>
-          <a href="#home" onClick={(e) => follow(e, 'home')} className="shrink-0" aria-label="Tachyon Intelligence — home">
+          <a href="#home" onClick={(e) => follow(e, 'home')} className="shrink-0" aria-label="Tachyon Intelligence Private Limited — home">
             <Logo tone={dark ? 'white' : 'black'} className="w-[148px] sm:w-[164px]" />
           </a>
 

@@ -9,6 +9,9 @@ export default function Footer() {
           <div>
             <Logo tone="white" className="w-56" />
             <p className="mt-6 text-xl tracking-tight text-ash">“{SITE.tagline}”</p>
+            <p className="mt-6 text-sm font-medium text-white/80">{SITE.legalName}</p>
+            <p className="mt-1 text-sm text-ash">CIN: {SITE.cin}</p>
+            <p className="mt-1 max-w-xs text-sm text-ash">{SITE.address}</p>
           </div>
 
           <nav aria-label="Footer">
@@ -57,7 +60,7 @@ export default function Footer() {
         </div>
 
         <div className="label mt-16 flex flex-col gap-3 border-t border-white/10 pt-6 text-ash sm:flex-row sm:justify-between">
-          <span>© {new Date().getFullYear()} Tachyon Intelligence. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Tachyon Intelligence Private Limited. All rights reserved.</span>
           <span>Product demonstrations on this site use simulated data.</span>
         </div>
       </div>

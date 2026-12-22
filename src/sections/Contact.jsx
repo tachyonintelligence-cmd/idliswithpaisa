@@ -21,7 +21,7 @@ function validate(v) {
 
 const compose = (v) =>
   [
-    'New enquiry for Tachyon Intelligence', '',
+    'New enquiry for Tachyon Intelligence Private Limited', '',
     `Name: ${v.name.trim()}`, `Email: ${v.email.trim()}`, `Company: ${v.company.trim()}`,
     `Requirement: ${v.requirement}`, '', v.message.trim(),
   ].join('\n')
@@ -195,6 +195,12 @@ export default function Contact() {
                   </div>
                 </li>
               ))}
+              <li className="border-t border-white/16 py-5">
+                <p className="label text-ash">Registered office</p>
+                <p className="mt-2 text-lg">{SITE.legalName}</p>
+                <p className="mt-1 text-sm text-ash">CIN: {SITE.cin}</p>
+                <p className="mt-1 text-sm text-ash">{SITE.address}</p>
+              </li>
               <li className="border-y border-white/16 py-5">
                 <p className="label text-ash">Email</p>
                 <p className="mt-2 flex items-center gap-3 text-lg">

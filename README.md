@@ -1,4 +1,4 @@
-# Tachyon Intelligence — website
+# Tachyon Intelligence Private Limited — website
 
 Live: https://tachyonintelligence.si/
 

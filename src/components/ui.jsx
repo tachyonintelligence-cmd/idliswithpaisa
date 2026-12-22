@@ -10,7 +10,7 @@ export function Logo({ tone = 'black', className = '' }) {
       src={asset(`brand/logo-${tone}.png`)}
       width="1329"
       height="228"
-      alt="Tachyon Intelligence"
+      alt="Tachyon Intelligence Private Limited"
       className={`h-auto ${className}`}
       decoding="async"
     />

@@ -1,6 +1,6 @@
-# Tachyon Intelligence
+# Tachyon Intelligence Private Limited
 
-> Tachyon Intelligence is an Indian AI technology company building voice AI for Indian languages (Kannada, Hindi, Tamil, English), business automation, inventory intelligence and NFC products. Tagline: "Intelligence at the Speed of Thought."
+> Tachyon Intelligence Private Limited is an Indian AI technology company building voice AI for Indian languages (Kannada, Hindi, Tamil, English), business automation, inventory intelligence and NFC products. Tagline: "Intelligence at the Speed of Thought."
 
 This is a single-page website. Sections are anchors on the home page. Product demonstrations on the site use simulated data and are not connected to live services.
 
@@ -14,5 +14,7 @@ This is a single-page website. Sections are anchors on the home page. Product de
 - [Contact](https://tachyonintelligence.si/#contact): Enquiry form (hands off to WhatsApp), phone numbers
 
 ## Contact
-- Phone: +91 99010 56155, +91 98451 51666
+- Phone: +91 99010 56155
+- Company: TACHYON INTELLIGENCE PRIVATE LIMITED (CIN: U62099KA2026PTC233281)
+- Address: No 4253 2nd A Main Road, Girinagar 4th Phase BDA, Banashankari III Stage, Bangalore South, Bangalore - 560085, Karnataka
 - Service area: India
