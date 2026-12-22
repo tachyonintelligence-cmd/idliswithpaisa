@@ -3,7 +3,7 @@ import { Reveal, SectionTag } from '../components/ui.jsx'
 const PRINCIPLES = [
   ['Indian-language-first intelligence.', 'We start from how people here actually speak — mixed languages, regional rhythm and all — instead of translating an English product afterwards.'],
   ['Speed-driven engineering.', 'Delay is a design flaw. We treat response time as part of the product, from the pipeline architecture to the page you are reading.'],
-  ['Real-world AI applications.', 'A system earns its place by finishing a job: an appointment booked, a shortage caught, a follow-up that happens.'],
+  ['Real-world AI applications.', 'A system earns its place by finishing a job: an appointment booked, a reminder sent, a follow-up that happens.'],
   ['Modular and scalable systems.', 'Begin with the one problem that hurts most. Add capabilities as they prove useful, without rebuilding what already works.'],
   ['Human-centred technology.', 'People stay in charge. Clear handovers, visible decisions and an easy route to a person when the machine should step aside.'],
   ['Continuous innovation.', 'Models and methods change quickly. We design so that better components can replace older ones.'],
@@ -15,7 +15,7 @@ export default function Why() {
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <div className="lg:sticky lg:top-32">
-            <SectionTag index="08">Why Tachyon</SectionTag>
+            <SectionTag index="07">Why Tachyon</SectionTag>
             <Reveal>
               <h2 id="why-title" className="display mt-8 text-[clamp(2.6rem,5.2vw,5rem)]">Built for the Next Generation of Business.</h2>
             </Reveal>

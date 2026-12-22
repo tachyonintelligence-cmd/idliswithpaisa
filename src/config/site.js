@@ -5,8 +5,7 @@ export const SITE = {
   address: 'No 4253 2nd A Main Road, Girinagar 4th Phase BDA, Banashankari III Stage, Bangalore South, Bangalore - 560085, Karnataka',
   tagline: 'Intelligence at the Speed of Thought.',
 
-  // Add the official address here when it exists. While null, the site shows a placeholder.
-  email: null,
+  email: 'connect@tachyonintelligence.si',
 
   // Optional: a POST endpoint for the contact form. While empty, the form hands the
   // composed enquiry to WhatsApp so nothing is silently dropped.
@@ -16,12 +15,11 @@ export const SITE = {
     { display: '+91 99010 56155', tel: '+919901056155', wa: '919901056155' },
   ],
 
-  // Add profile URLs to turn the footer placeholders into links.
+  footerPhones: ['9901056155', '8123519020'],
+
   socials: [
-    { label: 'LinkedIn', url: null },
-    { label: 'Instagram', url: null },
-    { label: 'X', url: null },
-    { label: 'YouTube', url: null },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/company/tachyon-intelligence/home/' },
+    { label: 'Instagram', url: 'https://www.instagram.com/tachyonintelligence.si/' },
   ],
 }
 

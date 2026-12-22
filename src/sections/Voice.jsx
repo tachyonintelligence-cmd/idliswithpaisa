@@ -1,30 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
-import VoiceConsole from '../components/voice/VoiceConsole.jsx'
-import Waveform from '../components/voice/Waveform.jsx'
-import { Lines, Reveal, SectionTag, Tabs, useOnScreen } from '../components/ui.jsx'
-
-const SCRIPT_RUN = ['ನಮಸ್ಕಾರ', 'Hello', 'नमस्ते', 'வணக்கம்', 'ಹೇಳಿ', 'बताइए', 'சொல்லுங்க', 'How can I help?']
-
-function ScriptRun() {
-  const [ref, live] = useOnScreen('0px')
-  return (
-    <div ref={ref} aria-hidden="true" className="overflow-hidden border-y border-white/10 py-5">
-      <div
-        className="flex w-max items-baseline"
-        style={{ animation: 'marquee 48s linear infinite', animationPlayState: live ? 'running' : 'paused' }}
-      >
-        {[...SCRIPT_RUN, ...SCRIPT_RUN].map((word, i) => (
-          <span key={i} className="flex items-center gap-10 pr-10 text-3xl font-medium tracking-tight sm:text-5xl">
-            <span className={i % 2 ? 'text-ash' : ''}>{word}</span>
-            <span className="h-px w-12 bg-white/25" />
-          </span>
-        ))}
-      </div>
-    </div>
-  )
-}
+import Saanvi from '../brand/Saanvi.jsx'
+import { Reveal, Tabs } from '../components/ui.jsx'
 
 /* --------------------------------------------------------- kannada focus */
 const REGISTERS = [
@@ -163,47 +140,8 @@ const CAPABILITIES = [
 
 export default function Voice() {
   return (
-    <section id="solutions" data-theme="dark" data-surface className="bg-ink text-white" aria-labelledby="voice-title">
-      <div id="voice" className="shell pb-12 pt-28 lg:pt-40">
-        <SectionTag index="03">Flagship technology · Voice AI</SectionTag>
-        <h2 id="voice-title" className="sr-only">Conversations Without Boundaries.</h2>
-        <div aria-hidden="true">
-          <Lines
-            as="p"
-            className="display mt-8 text-[clamp(2.9rem,10.2vw,9.5rem)]"
-            lines={['Conversations', <span className="text-ash">Without Boundaries.</span>]}
-          />
-        </div>
-        <div className="mt-10 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal>
-            <p className="lede max-w-xl">
-              Human-like AI voice systems engineered for India’s linguistic diversity.
-            </p>
-            <p className="mt-4 max-w-xl leading-relaxed text-ash">
-              Our goal is AI conversation that sounds genuinely natural, above all in Indian languages — the way your
-              customers actually speak, including the switches into English.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1} className="flex flex-wrap gap-3">
-            <a href="#voice-demo" className="btn btn-paper">Try the demo <ArrowRight size={17} /></a>
-            <a href="#contact" className="btn btn-ghost">Discuss your use case <ArrowRight size={17} /></a>
-          </Reveal>
-        </div>
-      </div>
-
-      <Waveform state="speaking" className="h-40 lg:h-64" />
-      <ScriptRun />
-
-      <div id="voice-demo" className="shell scroll-mt-4 py-20 lg:py-28">
-        <Reveal className="mb-8 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-          <h3 className="display text-[clamp(2rem,4vw,3.4rem)]">Hear how a call thinks.</h3>
-          <p className="max-w-md text-sm leading-relaxed text-ash">
-            Choose a language and follow a sample call: what the caller says, what the agent understands, and what it
-            gets done.
-          </p>
-        </Reveal>
-        <VoiceConsole />
-      </div>
+    <section id="solutions" data-theme="dark" data-surface className="bg-ink text-white" aria-labelledby="saanvi-h">
+      <Saanvi />
 
       <div className="border-t border-white/10">
         <KannadaFocus />

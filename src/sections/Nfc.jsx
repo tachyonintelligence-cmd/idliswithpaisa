@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Contact, FolderOpen, Globe, Info, RotateCw, Share2, Star, UserRound } from 'lucide-react'
+import { ArrowRight, Contact, FolderOpen, Info, RotateCw, Share2, Star, UserRound } from 'lucide-react'
 import Card3D from '../components/nfc/Card3D.jsx'
 import { Lines, Reveal, SectionTag, Tabs } from '../components/ui.jsx'
 
@@ -103,7 +103,6 @@ export default function Nfc() {
         <div className="mt-28 grid gap-10 border-t border-ink pt-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
             <h3 className="display text-[clamp(1.9rem,3vw,2.7rem)]">What a tap can open.</h3>
-            <a href="#lab-nfc" className="btn btn-ink mt-7"><Globe size={16} /> Try a simulated tap</a>
           </Reveal>
           <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-8">
             {ACCESS.map(([Icon, label], i) => (

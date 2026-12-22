@@ -4,7 +4,7 @@ import { SITE } from '../config/site.js'
 import { Lines, Reveal, SectionTag } from '../components/ui.jsx'
 
 const REQUIREMENTS = [
-  'Voice AI calling', 'Business automation', 'Inventory intelligence', 'NFC products', 'Custom AI solution', 'Something else',
+  'Voice AI calling', 'Business automation', 'Service Reminder Automation (SRA)', 'NFC products', 'Custom AI solution', 'Something else',
 ]
 
 const EMPTY = { name: '', email: '', company: '', requirement: '', message: '' }
@@ -168,7 +168,7 @@ export default function Contact() {
   return (
     <section id="contact" data-theme="dark" data-surface className="bg-ink py-28 text-white lg:py-40" aria-labelledby="contact-title">
       <div className="shell">
-        <SectionTag index="09">Contact</SectionTag>
+        <SectionTag index="08">Contact</SectionTag>
         <h2 id="contact-title" className="sr-only">Let's Build Something Intelligent.</h2>
         <div aria-hidden="true">
           <Lines as="p" className="display mt-8 text-[clamp(2.9rem,9vw,8.5rem)]" lines={['Let’s Build', 'Something Intelligent.']} />

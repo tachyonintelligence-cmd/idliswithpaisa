@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#ffffff" />
 
     <title>Tachyon Intelligence Private Limited — Voice AI, Automation and NFC | India</title>
-    <meta name="description" content="Indian AI technology company building voice AI in Kannada, Hindi, Tamil and English, business automation, inventory intelligence and NFC cards." />
+    <meta name="description" content="Indian AI technology company building voice AI in Kannada, Hindi, Tamil and English, business automation, service reminders and NFC cards." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="Tachyon Intelligence Private Limited" />
     <meta name="application-name" content="Tachyon Intelligence Private Limited" />
@@ -25,14 +25,21 @@
     <meta property="og:image:alt" content="Tachyon Intelligence Private Limited — Intelligence at the Speed of Thought" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tachyon Intelligence Private Limited — Intelligence at the Speed of Thought" />
-    <meta name="twitter:description" content="Voice AI for India's languages, business automation, inventory intelligence and NFC products." />
+    <meta name="twitter:description" content="Voice AI for India's languages, business automation, service reminders and NFC products." />
     <meta name="twitter:image" content="https://tachyonintelligence.si/brand/og-image.png" />
     <meta name="twitter:image:alt" content="Tachyon Intelligence Private Limited — Intelligence at the Speed of Thought" />
 
-    <link rel="icon" type="image/png" href="./assets/favicon-DIXlmMlb.png" />
-    <link rel="apple-touch-icon" href="./assets/apple-touch-icon-XggWgaM_.png" />
+    <link rel="icon" type="image/png" href="/brand/favicon.png" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <link rel="alternate" type="text/plain" href="./llms.txt" title="LLM-readable site guide" />
 
+    <script>
+      // The loader plays once per visit.
+      try {
+        if (sessionStorage.getItem('seen')) document.documentElement.classList.add('seen')
+        sessionStorage.setItem('seen', '1')
+      } catch (e) {}
+    </script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,22 +50,22 @@
             "name": "Tachyon Intelligence Private Limited",
             "url": "https://tachyonintelligence.si/",
             "slogan": "Intelligence at the Speed of Thought.",
-            "description": "Tachyon Intelligence Private Limited is an Indian AI technology company building voice AI for Indian languages, business automation, inventory intelligence and NFC products.",
+            "description": "Tachyon Intelligence Private Limited is an Indian AI technology company building voice AI for Indian languages, business automation, service reminders and NFC products.",
             "logo": { "@type": "ImageObject", "@id": "https://tachyonintelligence.si/#logo", "url": "https://tachyonintelligence.si/brand/logo-black.png", "width": 1329, "height": 228 },
             "image": "https://tachyonintelligence.si/brand/og-image.png",
             "areaServed": { "@type": "Country", "name": "India" },
             "knowsLanguage": ["kn", "hi", "ta", "en"],
-            "knowsAbout": ["Voice AI", "Conversational AI", "Business automation", "Inventory management", "NFC technology"],
+            "knowsAbout": ["Voice AI", "Conversational AI", "Business automation", "NFC technology"],
             "legalName": "TACHYON INTELLIGENCE PRIVATE LIMITED",
             "identifier": { "@type": "PropertyValue", "name": "CIN", "value": "U62099KA2026PTC233281" },
             "address": { "@type": "PostalAddress", "streetAddress": "No 4253, 2nd A Main Road, Girinagar 4th Phase, BDA, Banashankari III Stage", "addressLocality": "Bangalore", "addressRegion": "Karnataka", "postalCode": "560085", "addressCountry": "IN" },
             "contactPoint": [
-              { "@type": "ContactPoint", "contactType": "sales", "telephone": "+919901056155", "availableLanguage": ["en", "kn", "hi", "ta"] }
+              { "@type": "ContactPoint", "contactType": "sales", "telephone": "+919901056155", "email": "connect@tachyonintelligence.si", "availableLanguage": ["en", "kn", "hi", "ta"] }
             ],
             "makesOffer": [
               { "@type": "Offer", "itemOffered": { "@id": "https://tachyonintelligence.si/#service-voice-ai" } },
               { "@type": "Offer", "itemOffered": { "@id": "https://tachyonintelligence.si/#service-automation" } },
-              { "@type": "Offer", "itemOffered": { "@id": "https://tachyonintelligence.si/#service-inventory" } },
+              { "@type": "Offer", "itemOffered": { "@id": "https://tachyonintelligence.si/#service-sra" } },
               { "@type": "Offer", "itemOffered": { "@id": "https://tachyonintelligence.si/#service-nfc" } }
             ]
           },
@@ -75,7 +82,7 @@
             "@id": "https://tachyonintelligence.si/#webpage",
             "url": "https://tachyonintelligence.si/",
             "name": "Tachyon Intelligence Private Limited — Voice AI, Automation and NFC | India",
-            "description": "Indian AI technology company building voice AI in Kannada, Hindi, Tamil and English, business automation, inventory intelligence and NFC cards.",
+            "description": "Indian AI technology company building voice AI in Kannada, Hindi, Tamil and English, business automation, service reminders and NFC cards.",
             "inLanguage": "en-IN",
             "isPartOf": { "@id": "https://tachyonintelligence.si/#website" },
             "about": { "@id": "https://tachyonintelligence.si/#organization" },
@@ -103,13 +110,13 @@
           },
           {
             "@type": "Service",
-            "@id": "https://tachyonintelligence.si/#service-inventory",
-            "name": "Inventory intelligence",
-            "serviceType": "AI-powered inventory management",
-            "description": "AI-powered inventory management that shows what a business holds, where it is moving and what is likely to run short.",
+            "@id": "https://tachyonintelligence.si/#service-sra",
+            "name": "Service Reminder Automation (SRA)",
+            "serviceType": "Vehicle service workflow and reminders",
+            "description": "A service desk that records each step with photos, updates the customer on WhatsApp, asks for approval of extra work and sends a service report and reminders.",
             "provider": { "@id": "https://tachyonintelligence.si/#organization" },
             "areaServed": { "@type": "Country", "name": "India" },
-            "url": "https://tachyonintelligence.si/#inventory"
+            "url": "https://tachyonintelligence.si/#sra"
           },
           {
             "@type": "Service",
@@ -123,21 +130,21 @@
           }
         ]
       }
-    </script>
-    <script type="module" crossorigin src="./assets/index-5sI0cq9X.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B6DDDN7m.css">
+    </script>
+
   </head>
   <body>
     <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
     <noscript>
       <div style="font-family: system-ui, sans-serif; max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem">
         <h1>Tachyon Intelligence Private Limited</h1>
-        <p>Intelligence at the Speed of Thought. Tachyon Intelligence Private Limited is an Indian AI technology company building voice AI for Indian languages, business automation, inventory intelligence and NFC products.</p>
+        <p>Intelligence at the Speed of Thought. Tachyon Intelligence Private Limited is an Indian AI technology company building voice AI for Indian languages, business automation, service reminders and NFC products.</p>
         <h2>What we build</h2>
         <ul>
           <li><strong>Voice AI</strong> — AI voice systems designed for India's linguistic diversity: Kannada, Hindi, Tamil and English, including switches into English mid-sentence.</li>
           <li><strong>Business automation</strong> — intelligent workflows that turn understood intent into completed work and hand exceptions to a person.</li>
-          <li><strong>Inventory intelligence</strong> — AI-powered inventory management showing what you hold, where it is moving and what is likely to run short.</li>
+          <li><strong>Service Reminder Automation (SRA)</strong> — a service desk with photo proof, WhatsApp updates, customer approvals and reminders.</li>
           <li><strong>NFC products</strong> — NFC business cards, digital review cards, digital portfolio cards, and metal, acrylic and PVC cards, including custom-branded solutions.</li>
         </ul>
         <h2>Contact</h2>

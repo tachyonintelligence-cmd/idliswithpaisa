@@ -4,12 +4,11 @@ import { Reveal, SectionTag, useOnScreen } from '../components/ui.jsx'
 
 const NODES = [
   { id: 'voice', label: 'Voice AI', x: 500, y: 76, links: ['conversational', 'engagement', 'automation'], text: 'Phone conversations in Indian languages: the front door for callers who would rather speak than type.' },
-  { id: 'automation', label: 'Business automation', x: 825, y: 172, links: ['voice', 'inventory', 'systems'], text: 'Turns what was understood into completed work: a booking made, a task raised, a person notified.' },
-  { id: 'inventory', label: 'Inventory intelligence', x: 872, y: 412, links: ['automation', 'systems'], text: 'Knows what is in stock and what is running short, so other parts of the system can act on it.' },
-  { id: 'systems', label: 'AI-powered business systems', x: 668, y: 566, links: ['automation', 'inventory', 'engagement'], text: 'The records and dashboards where a business sees what happened and decides what is next.' },
-  { id: 'nfc', label: 'NFC technology', x: 332, y: 566, links: ['engagement'], text: 'Physical touchpoints that bring people from a counter or a handshake into a digital journey.' },
-  { id: 'engagement', label: 'Intelligent customer engagement', x: 128, y: 412, links: ['nfc', 'voice', 'conversational', 'systems'], text: 'Reminders, follow-ups and review requests, timed around what the customer actually did.' },
-  { id: 'conversational', label: 'Conversational AI', x: 175, y: 172, links: ['voice', 'engagement'], text: 'The shared understanding of language, intent and context behind spoken and written conversations.' },
+  { id: 'automation', label: 'Business automation', x: 845, y: 190, links: ['voice', 'systems'], text: 'Turns what was understood into completed work: a booking made, a task raised, a person notified.' },
+  { id: 'systems', label: 'AI-powered business systems', x: 830, y: 450, links: ['automation', 'engagement'], text: 'The records and dashboards where a business sees what happened and decides what is next.' },
+  { id: 'nfc', label: 'NFC technology', x: 500, y: 566, links: ['engagement'], text: 'Physical touchpoints that bring people from a counter or a handshake into a digital journey.' },
+  { id: 'engagement', label: 'Intelligent customer engagement', x: 170, y: 450, links: ['nfc', 'voice', 'conversational', 'systems'], text: 'Reminders, follow-ups and review requests, timed around what the customer actually did.' },
+  { id: 'conversational', label: 'Conversational AI', x: 155, y: 190, links: ['voice', 'engagement'], text: 'The shared understanding of language, intent and context behind spoken and written conversations.' },
 ]
 const HUB = { x: 500, y: 320 }
 const byId = Object.fromEntries(NODES.map((n) => [n.id, n]))
